@@ -36,6 +36,17 @@ npm run build
 echo "--- generating recipes"
 npm run gen:recipes
 
+# Neither `npm run build` nor the copy below deletes anything, so every rebuild
+# would otherwise leave another orphaned JS and CSS bundle behind. Keep only
+# what the freshly built index.html actually references.
+echo "--- pruning stale bundles"
+keep=$(grep -o 'assets/[A-Za-z0-9._-]*' public/index.html | sort -u | sed 's|assets/||')
+for f in public/assets/*; do
+  base=$(basename "$f")
+  [ "$base" = ".gitkeep" ] && continue
+  echo "$keep" | grep -qx "$base" || { echo "    drop $base"; rm -f "$f"; }
+done
+
 # Only now, with a complete build in hand, touch what the public sees.
 echo "--- publishing"
 mkdir -p "$WEB_ROOT" "$HOME_ROOT"
@@ -50,8 +61,14 @@ cp -a deploy/notices.json "$WEB_ROOT/data/notices.json"
 
 # Keep the current generation plus one previous. Browsers with a stale tab open
 # still resolve; the directory does not grow without bound.
+# The web root accumulates the same way; mirror the pruned build into it.
+for f in "$WEB_ROOT"/assets/*; do
+  base=$(basename "$f")
+  [ -e "$COOKBOOK/public/assets/$base" ] || rm -f "$f"
+done
+
 cd "$WEB_ROOT/data"
-ls -t data_wayfarer.*.json    2>/dev/null | tail -n +3 | xargs -r rm -f
-ls -t sprites_wayfarer.*.webp 2>/dev/null | tail -n +3 | xargs -r rm -f
+ls -t data_*.json    2>/dev/null | tail -n +3 | xargs -r rm -f
+ls -t sprites_*.webp 2>/dev/null | tail -n +3 | xargs -r rm -f
 
 echo "--- $(date -Is) done"
