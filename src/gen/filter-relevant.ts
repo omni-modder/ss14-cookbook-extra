@@ -65,6 +65,7 @@ export const filterRelevantPrototypes = (
   // relevant to the cookbook.
   const recipes = collectMicrowaveRecipes(
     raw.recipes,
+    allEntities,
     usedEntities,
     usedReagents,
     raw.stacks,
@@ -177,6 +178,7 @@ export const filterRelevantPrototypes = (
 
 const collectMicrowaveRecipes = (
   allRecipes: readonly MicrowaveMealRecipe[],
+  allEntities: ResolvedEntityMap,
   usedEntities: Set<EntityId>,
   usedReagents: Set<ReagentId>,
   stacks: StackMap,
@@ -191,8 +193,15 @@ const collectMicrowaveRecipes = (
 
     if (recipe.solids) {
       for (const id of Object.keys(recipe.solids)) {
+        // A recipe's `solids` keys are entity prototype IDs. Some of them also
+        // name a stack, and for those the stack's spawned entity is what we
+        // want. But an ID can be BOTH: LoneStar's `Paper` is a stack spawning
+        // SheetPaper1 *and* an entity in its own right, and the recipe means
+        // the entity. Resolving the stack unconditionally added SheetPaper1
+        // while the recipe kept the key `Paper`, leaving the page to look up an
+        // entity that was never emitted. Prefer the entity when one exists.
         const stack = stacks.get(id as StackId);
-        if (stack) {
+        if (stack && !allEntities.has(id as EntityId)) {
           usedEntities.add(stack.spawn);
         } else {
           usedEntities.add(id as EntityId);

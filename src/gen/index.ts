@@ -112,6 +112,31 @@ const buildFork = async (id: string, fork: ForkInfo): Promise<ProcessedGameData>
     } recipes`
   );
 
+  // Every entity a recipe names must be in the emitted set. When it is not,
+  // the page looks up an ID that is not there and dies on the whole route with
+  // "can't access property name, a is undefined" - far from the actual cause.
+  // Fail here instead, naming the recipe and the ID.
+  const dangling: string[] = [];
+  for (const [recipeId, recipe] of resolved.recipes) {
+    for (const id of Object.keys(recipe.solids)) {
+      if (!resolved.entities.has(id as EntityId)) {
+        dangling.push(`${recipeId} -> ${id}`);
+      }
+    }
+    if (recipe.solidResult && !resolved.entities.has(recipe.solidResult)) {
+      dangling.push(`${recipeId} -> ${recipe.solidResult} (result)`);
+    }
+  }
+  if (dangling.length > 0) {
+    throw new Error(
+      `Fork '${id}': ${dangling.length} recipe ingredient(s) refer to entities that were not emitted:
+  ${
+        dangling.join('
+  ')
+      }`
+    );
+  }
+
   const specials = resolveSpecials(
     entities,
     fork.specialDiets ?? [],
