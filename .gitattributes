@@ -1,0 +1,17 @@
+# Normalise line endings. Everything here is authored on Windows but a good
+# deal of it *runs* on Linux, where a CRLF in a shebang gives you the
+# gloriously unhelpful "bad interpreter: /bin/bash^M".
+* text=auto eol=lf
+
+# Shell scripts, the Caddyfile and systemd units are executed on the VM.
+*.sh            text eol=lf
+*.yml           text eol=lf
+deploy/Caddyfile text eol=lf
+deploy/*.service text eol=lf
+deploy/*.timer   text eol=lf
+
+# Binary assets - never touch these.
+*.woff2 binary
+*.webp  binary
+*.png   binary
+*.ico   binary

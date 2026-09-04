@@ -1,3 +1,33 @@
+> ### This is a fork
+>
+> This repository is a personal fork of
+> [**arimah/ss14-cookbook**](https://github.com/arimah/ss14-cookbook), the
+> source of the [SS14 Cookbook](https://ss14.recipes). All credit for the
+> cookbook belongs to [arimah](https://github.com/arimah); please direct bug
+> reports about the cookbook itself upstream rather than here.
+>
+> **What this fork changes**
+>
+> - Generates recipes for [Wayfarer 14](https://github.com/project-wayfarer/wayfarer-14)
+>   instead of the forks upstream ships with.
+> - Adds support for Wayfarer's `carnivoreDigestible` / `herbivoreDigestible`
+>   stomach whitelists, so Carnivore and Herbivore quirk diets appear as recipe
+>   filters. A special diet may now select which whitelist it reads via
+>   `whitelist: carnivore | herbivore | special` in `sources.yml`.
+> - Self-hosts the Noto Sans webfont rather than loading it from Google Fonts,
+>   so no visitor IP is disclosed to a third party.
+> - Adds `deploy/`, tooling for running the site on a small Linux VM that
+>   rebuilds its own recipe data on a schedule.
+>
+> **No guarantees.** This is run for personal use. It comes with no warranty,
+> no support, and no promise of uptime, accuracy or continued existence. It is
+> not affiliated with arimah, with Wayfarer 14, or with Space Station 14.
+>
+> Licensed under the **AGPLv3**, like its parent. Deployed at
+> [cookbook.omnibox.fyi](https://cookbook.omnibox.fyi).
+
+---
+
 # SS14 Cookbook
 
 This is the source code for the [SS14 Cookbook](https://ss14.recipes). You are free to fork it, clone it, set up your own cookbook and make changes. This source code is released under the terms of the [**AGPLv3**](./LICENSE.txt).

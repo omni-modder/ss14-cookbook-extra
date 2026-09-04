@@ -45,6 +45,12 @@ export interface SpecialDiet extends SpecialCommon {
    */
   readonly organ: EntityId;
   /**
+   * Which of the organ's digestion whitelists this diet reads.
+   *
+   * Optional. Default value: 'special'
+   */
+  readonly whitelist?: StomachWhitelistKind;
+  /**
    * Exclude foods containing any of the reagents in this array.
    *
    * Impstation.
@@ -215,10 +221,34 @@ export interface ResolvedConstruction {
   readonly step: number | null;
 }
 
-export interface ResolvedStomach {
-  readonly tags: readonly TagId[] | null;
-  readonly components: readonly string[] | null;
+/**
+ * Selects which of a stomach's digestion whitelists a special diet reads.
+ *
+ * `carnivore` and `herbivore` are Wayfarer-specific: that fork swaps out the
+ * stomach's whitelist depending on whether the eater has the Carnivore or
+ * Herbivore trait. Everything else uses `special`.
+ */
+export type StomachWhitelistKind = 'special' | 'carnivore' | 'herbivore';
+
+/** The `Stomach` component field each whitelist kind is read from. */
+export const StomachWhitelistField: Readonly<Record<StomachWhitelistKind, string>> = {
+  special: 'specialDigestible',
+  carnivore: 'carnivoreDigestible',
+  herbivore: 'herbivoreDigestible',
+};
+
+export interface ResolvedStomachWhitelist {
+  readonly tags: readonly TagId[];
+  readonly components: readonly string[];
 }
+
+/**
+ * A stomach's digestion whitelists. A whitelist is null if the stomach (or any
+ * of its ancestors) never defines the corresponding field.
+ */
+export type ResolvedStomach = {
+  readonly [K in StomachWhitelistKind]: ResolvedStomachWhitelist | null;
+};
 
 export interface ResolvedFoodSequenceStart {
   readonly key: TagId | null;

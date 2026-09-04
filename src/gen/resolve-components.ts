@@ -36,7 +36,8 @@ import { findSolution } from './solution-helpers';
 import {
   ResolvedEntity,
   ResolvedEntityMap,
-  ResolvedSpriteLayer
+  ResolvedSpriteLayer,
+  StomachWhitelistKind,
 } from './types';
 
 export const resolveComponents = (
@@ -390,6 +391,20 @@ const resolveSprite = (
   }
 };
 
+/**
+ * Every digestion whitelist we read off a `Stomach`, paired with the component
+ * field it comes from. Carnivore and herbivore are Wayfarer-only; forks without
+ * them simply never define those fields, leaving the whitelists null.
+ */
+const StomachWhitelists = [
+  ['special', 'specialDigestible'],
+  ['carnivore', 'carnivoreDigestible'],
+  ['herbivore', 'herbivoreDigestible'],
+] as const satisfies readonly (readonly [
+  StomachWhitelistKind,
+  keyof StomachComponent
+])[];
+
 const resolveStomach = (
   draft: Draft<ResolvedEntity>,
   comp: StomachComponent,
@@ -397,24 +412,39 @@ const resolveStomach = (
 ): void => {
   if (!draft.stomach) {
     draft.stomach = {
-      components: [],
-      tags: [],
+      special: null,
+      carnivore: null,
+      herbivore: null,
     };
   }
 
-  const whitelist = comp.specialDigestible;
-  if (whitelist != null) {
+  for (const [kind, field] of StomachWhitelists) {
+    const whitelist = comp[field];
+    if (whitelist == null) {
+      continue;
+    }
+
     if (whitelist.sizes) {
       console.warn(
-        `Entity '${entityId}': Stomach has unsupported whitelist property: size`
+        `Entity '${entityId}': Stomach has unsupported whitelist property: size (${field})`
       );
     }
 
+    // Each kind accumulates separately down the inheritance chain, so a child
+    // that only overrides `tags` keeps the components it inherited.
+    let resolved = draft.stomach[kind];
+    if (!resolved) {
+      resolved = draft.stomach[kind] = {
+        components: [],
+        tags: [],
+      };
+    }
+
     if (whitelist.tags) {
-      draft.stomach.tags = whitelist.tags as TagId[];
+      resolved.tags = whitelist.tags as TagId[];
     }
     if (whitelist.components) {
-      draft.stomach.components = whitelist.components as string[];
+      resolved.components = whitelist.components as string[];
     }
   }
 };

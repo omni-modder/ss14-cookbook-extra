@@ -1,0 +1,149 @@
+# Wayfarer 14 — a fork of Frontier Station, itself a fork of Space Station 14.
+# Configured Frontier-style: deep frying, microwave recipe types and Flavorol
+# are all present in this fork's game data.
+wayfarer:
+  name: "Wayfarer"
+  description: "Ship-focused fork of Frontier Station."
+  path: "../cookbook-sources/wayfarer"
+  repo: "project-wayfarer/wayfarer-14"
+  default: true
+  methodEntities:
+    microwave: KitchenMicrowave
+    mix: LargeBeaker
+    cut: KitchenKnife
+    roll: RollingPin
+    heat: KitchenElectricGrill
+    heatMixture: ChemistryHotplate
+    stir: Spoon
+    shake: DrinkShaker
+    construct: ClothingHeadHatChef # general recipes
+    deepFry: KitchenDeepFryer # inherited from Frontier
+  mixFillState: beakerlarge4
+  # Wayfarer inherits Frontier's microwave recipe types; all four are used by
+  # recipes in this fork (Oven is by far the most common).
+  microwaveRecipeTypes:
+    Microwave:
+      default: true
+      machine: KitchenMicrowave
+      verb: "Microwave"
+      filterSummary: "microwave"
+    Oven:
+      machine: KitchenElectricRange
+      verb: "Bake"
+      filterSummary: "oven"
+    Assembler:
+      machine: KitchenAssembler
+      verb: "Assemble"
+      filterSummary: "food-o-mat"
+    MedicalAssembler:
+      machine: MedicalAssembler
+      verb: "Medical"
+      filterSummary: "medical assembler"
+    # Wayfarer-specific: the black-market goods assembler (_WF contraband recipes).
+    OutlawAssembler:
+      machine: WFOutlawAssembler
+      verb: "Contraband"
+      filterSummary: "black-market assembler"
+  # NOTE: Wayfarer comments out the reptilian stomach whitelist, so there is no
+  # reptilian diet to show. Vox and Aurelian Vox only whitelist Trash and are
+  # non-exclusive, so they are not meaningful diets either. That leaves moths
+  # (MothFood) and feroxi (a genuinely restrictive whitelist).
+  specialDiets:
+    - organ: OrganMothStomach
+      color: "#e3c7aa"
+      hint: "Moths can eat this food."
+      filterName: "Moth-edible"
+      filterSummary: "moth-edible"
+    - organ: OrganFeroxiStomach
+      color: "#8db9d6"
+      hint: "Feroxi can eat this food."
+      filterName: "Feroxi-edible"
+      filterSummary: "feroxi-edible"
+    # Wayfarer's Carnivore/Herbivore quirks swap out the stomach's whitelist,
+    # so these read the same base organ through a different field.
+    # OrganHumanStomach is what almost every playable species inherits.
+    - organ: OrganHumanStomach
+      whitelist: carnivore
+      color: "#a13d2d"
+      hint: "Carnivores can eat this food."
+      filterName: "Carnivore-edible"
+      filterSummary: "carnivore-edible"
+    - organ: OrganHumanStomach
+      whitelist: herbivore
+      color: "#4f8f3a"
+      hint: "Herbivores can eat this food."
+      filterName: "Herbivore-edible"
+      filterSummary: "herbivore-edible"
+  specialReagents:
+    - id: Flavorol
+      color: "#775441"
+      hint: "This food contains flavorol, a beneficial chemical."
+      filterName: "Contains Flavorol"
+      filterSummary: "flavorol-containing"
+    - id: Theobromine
+      color: "#b9643b"
+      hint: "This food contains theobromine, poisonous to some species."
+      filterName: "Contains Theobromine"
+      filterSummary: "theobromine-containing"
+  sortingIdRewrites:
+    - "rewrites_base.yml"
+    - "rewrites_frontier.yml"
+  ignoredRecipes:
+    - NFRecipeBuildABuddyHuman
+    - NFRecipeBuildABuddyGoblin
+    - NFRecipeBuildABuddyReptilian
+    - NFRecipeBuildABuddySlime
+    - NFRecipeBuildABuddyVulpkanin
+  ignoredSpecialRecipes:
+    # Indistinguishable from regular FoodEgg in both sprite and recipe.
+    - heat!FoodEggChickenFertilized
+    - heat!FoodEggDuckFertilized
+  ignoredFoodSequenceElements:
+    # Ultra-rare botany mutation.
+    - FoodExtradimensionalOrange
+    # MobMouse is included, don't need all the other mice.
+    - MobMouseDead
+    - MobMouse1
+    - MobMouse2
+    - MobMouseCancer
+    - MobMouseAdmeme
+    # Looks identical to FoodRealCapfruit.
+    - FoodFakeCapfruit
+    # Ew.
+    - Hairball
+    - OrganDionaBrain
+    - OrganDionaBrainNymph
+    - OrganGoblinBrain
+    - OrganShelegBrain
+    - OrganHumanBrain
+    - SentientSlimeCore
+    - SentientSlimesCore
+  ignoreSourcesOf:
+    # Bloat the list without providing anything useful.
+    - Blood
+    - Nutriment
+    - Vitamin
+    - Water
+    # Sources too rare or weird to be meaningful.
+    - Chlorine
+    - Gold
+    - Nothing
+    - Saline
+    - UncookedAnimalProteins
+    - Wine
+  forceIncludeReagentSources:
+    Egg: [FoodEgg]
+    Butter: [FoodButter, FoodButterSlice, FoodCannabisButter]
+    THC: [FoodCannabisButter]
+  # Wayfarer still uses the pre-update microwave sprite (content sits 10px high
+  # in its 32x32 box), so it needs the legacy offset along with the others.
+  spriteOffsets:
+    KitchenMicrowave: [0, 5]
+    KitchenElectricGrill: [0, 5]
+    KitchenAssembler: [0, 5]
+    ChemistryHotplate: [0, 5]
+    FoodBurgerSuper: [0, 5]
+    FoodBurgerBig: [0, 4]
+    FoodAloe: [0, -4]
+    AloeCream: [0, -2]
+    DrinkShaker: [0, 3]

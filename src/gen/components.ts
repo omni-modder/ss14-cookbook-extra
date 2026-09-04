@@ -132,6 +132,20 @@ export interface SpriteComponent {
 export interface StomachComponent {
   readonly type: 'Stomach';
   readonly specialDigestible?: EntityWhitelist;
+  /**
+   * Used *instead of* `specialDigestible` when the eater has the Carnivore
+   * trait.
+   *
+   * Wayfarer.
+   */
+  readonly carnivoreDigestible?: EntityWhitelist;
+  /**
+   * Used *instead of* `specialDigestible` when the eater has the Herbivore
+   * trait.
+   *
+   * Wayfarer.
+   */
+  readonly herbivoreDigestible?: EntityWhitelist;
 }
 
 export interface EntityWhitelist {

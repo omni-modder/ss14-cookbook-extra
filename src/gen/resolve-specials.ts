@@ -1,4 +1,9 @@
-import { ResolvedEntity, SpecialDiet, SpecialReagent } from './types';
+import {
+  ResolvedEntity,
+  SpecialDiet,
+  SpecialReagent,
+  StomachWhitelistField,
+} from './types';
 
 export type ResolvedSpecials = readonly Special[];
 
@@ -37,11 +42,27 @@ export const resolveSpecials = (
   for (const diet of diets) {
     // If we get this far, then the we *know* the organ must exist.
     const { stomach } = allEntities.get(diet.organ)!;
-    const digestibleTags = stomach?.tags;
-    const digestibleComps = stomach?.components;
-    if (!digestibleTags || !digestibleComps) {
-      throw new Error(`Organ ${diet.organ} has no tags or components to filter by`);
+    const kind = diet.whitelist ?? 'special';
+
+    // An absent whitelist and an empty one are equally useless - both produce
+    // a filter that matches nothing at all - so reject them together, naming
+    // the field that needs fixing. Wayfarer comments out the reptilian
+    // stomach's `specialDigestible`, for example, which used to silently
+    // resolve to a dead filter.
+    const whitelist = stomach?.[kind];
+    if (
+      !whitelist ||
+      whitelist.tags.length === 0 && whitelist.components.length === 0
+    ) {
+      throw new Error(
+        `Organ ${diet.organ} has no ${
+          StomachWhitelistField[kind]
+        } tags or components to filter by`
+      );
     }
+
+    const digestibleTags = whitelist.tags;
+    const digestibleComps = whitelist.components;
     const excludeReagents =
       diet.excludeFoodsWith &&
       new Set(diet.excludeFoodsWith);

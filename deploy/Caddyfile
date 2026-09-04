@@ -1,0 +1,34 @@
+# SS14 Cookbook - served locally, reached through a Cloudflare Tunnel.
+#
+# No `log` directive anywhere: Caddy writes no access log, so no visitor IP or
+# page request is ever recorded on disk. That is deliberate - it is what lets
+# the privacy policy say "nothing" and mean it. Adding `log` changes that
+# promise, so update privacy.html too if you ever add it.
+
+{
+	admin off
+}
+
+:8080 {
+	root * /var/www/ss14-cookbook
+	encode zstd gzip
+
+	# The cookbook is a single-page app. Without this fallback, a link shared
+	# straight to a recipe returns 404 instead of loading the app.
+	try_files {path} /index.html
+	file_server
+
+	# Filenames carry a content hash, so these can be cached indefinitely.
+	@immutable path /assets/* /data/data_*.json /data/sprites_*.webp /fonts/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# ...but these two name the hashed files, so they must never go stale.
+	header /data/index.json Cache-Control "no-cache"
+	header /index.html      Cache-Control "no-cache"
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

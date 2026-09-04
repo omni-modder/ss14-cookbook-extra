@@ -1,0 +1,21 @@
+[Unit]
+Description=Rebuild SS14 Cookbook recipe data from upstream Wayfarer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+Environment=SS14_DIR=__SS14_DIR__
+Environment=WEB_ROOT=/var/www/ss14-cookbook
+ExecStart=/usr/local/bin/update-cookbook
+
+# A stuck git clone or a runaway build should not sit there forever.
+TimeoutStartSec=45min
+
+# The job needs the network, its own checkout, and the web root. Nothing else.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=__SS14_DIR__ /var/www/ss14-cookbook
