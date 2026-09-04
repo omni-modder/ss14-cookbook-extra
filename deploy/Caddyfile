@@ -1,24 +1,29 @@
-# SS14 Cookbook - served locally, reached through a Cloudflare Tunnel.
+# Runs unprivileged, as the `recipes` user, behind a Cloudflare Tunnel.
 #
-# No `log` directive anywhere: Caddy writes no access log, so no visitor IP or
-# page request is ever recorded on disk. That is deliberate - it is what lets
-# the privacy policy say "nothing" and mean it. Adding `log` changes that
-# promise, so update privacy.html too if you ever add it.
+# Two deliberate choices:
+#   auto_https off - TLS is terminated by Cloudflare at the tunnel edge, so
+#     Caddy speaks plain HTTP here. Left on, it would try to provision
+#     certificates it can neither validate nor bind :443 for.
+#   no `log` directive - Caddy writes no access log, so no visitor IP or page
+#     request is recorded anywhere. That is what lets the privacy policy say
+#     "nothing" and mean it. Adding `log` changes that promise; update
+#     privacy.html too if you ever do.
 
 {
 	admin off
+	auto_https off
 }
 
+# --- the cookbook ---------------------------------------------------------
 :8080 {
-	root * /var/www/ss14-cookbook
+	root * /home/recipes/www/recipes
 	encode zstd gzip
 
-	# The cookbook is a single-page app. Without this fallback, a link shared
-	# straight to a recipe returns 404 instead of loading the app.
+	# Single-page app: without this, a link shared straight to a recipe 404s.
 	try_files {path} /index.html
 	file_server
 
-	# Filenames carry a content hash, so these can be cached indefinitely.
+	# Filenames carry a content hash, so these can be cached forever.
 	@immutable path /assets/* /data/data_*.json /data/sprites_*.webp /fonts/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
@@ -29,6 +34,20 @@
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
+		-Server
+	}
+}
+
+# --- the service index at the apex ----------------------------------------
+:8081 {
+	root * /home/recipes/www/home
+	encode zstd gzip
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Cache-Control "no-cache"
 		-Server
 	}
 }

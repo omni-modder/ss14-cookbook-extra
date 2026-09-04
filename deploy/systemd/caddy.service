@@ -1,0 +1,12 @@
+[Unit]
+Description=Caddy (unprivileged) serving the cookbook and service index
+After=network-online.target
+
+[Service]
+ExecStart=%h/bin/caddy run --config %h/ss14/cookbook/deploy/Caddyfile
+ExecReload=%h/bin/caddy reload --config %h/ss14/cookbook/deploy/Caddyfile --force
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Rebuild SS14 Cookbook recipe data from upstream Wayfarer
+
+[Service]
+Type=oneshot
+ExecStart=%h/ss14/cookbook/deploy/update-cookbook.sh
+# A stuck clone or runaway build should not sit there forever.
+TimeoutStartSec=45min

@@ -3,9 +3,8 @@ Description=Weekly SS14 Cookbook recipe refresh
 
 [Timer]
 OnCalendar=Sun 04:00
-
-# Spread the load off the exact hour, and - crucially for a VM that may be
-# powered off - run a missed job at next boot instead of skipping the week.
+# Spread the load off the exact hour, and - crucially for a machine that may be
+# powered off - run a missed job at next boot rather than skipping the week.
 RandomizedDelaySec=30min
 Persistent=true
 
