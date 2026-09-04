@@ -45,11 +45,32 @@ echo "==> Never sleep (this is a desktop install doing server work)"
 systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 
 echo "==> Node.js 22 LTS"
+# Mint reports its own VERSION_CODENAME rather than Ubuntu's, which has tripped
+# up third-party installers before. NodeSource's current repo is distro-neutral,
+# but verify the result rather than assume: Mint's own `nodejs` package is far
+# too old for this toolchain, and a silent fallback to it would fail much later
+# with a confusing error.
 if ! command -v node >/dev/null 2>&1; then
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   apt-get install -y -qq nodejs
 fi
-node --version
+
+node_major="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)"
+if [ "$node_major" -lt 20 ]; then
+  cat >&2 <<EOF
+
+ERROR: Node $(node --version 2>/dev/null || echo "not found") is too old; this build needs 20 or newer.
+
+The NodeSource repository probably did not apply. Install manually with:
+
+  curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+  sudo apt-get install -y nodejs
+
+then re-run this script.
+EOF
+  exit 1
+fi
+echo "    node $(node --version), npm $(npm --version)"
 
 echo "==> Caddy"
 if ! command -v caddy >/dev/null 2>&1; then
