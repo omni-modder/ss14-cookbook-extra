@@ -73,8 +73,13 @@ for f in "$WEB_ROOT"/assets/*; do
   [ -e "$COOKBOOK/public/assets/$base" ] || rm -f "$f"
 done
 
+# Prune per fork, not across all of them. A flat `ls -t data_*.json | tail -n +3`
+# keeps two files in total, which with three or more forks would delete a
+# CURRENT fork's data and break it on the live site.
 cd "$WEB_ROOT/data"
-ls -t data_*.json    2>/dev/null | tail -n +3 | xargs -r rm -f
-ls -t sprites_*.webp 2>/dev/null | tail -n +3 | xargs -r rm -f
+for id in $(ls data_*.json 2>/dev/null | sed -E 's/^data_(.+)\.[^.]+\.json$//' | sort -u); do
+  ls -t "data_${id}."*.json     2>/dev/null | tail -n +3 | xargs -r rm -f
+  ls -t "sprites_${id}."*.webp  2>/dev/null | tail -n +3 | xargs -r rm -f
+done
 
 echo "--- $(date -Is) done"
