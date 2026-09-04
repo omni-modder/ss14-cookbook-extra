@@ -116,6 +116,11 @@ export const App = ({ forks }: Props): ReactElement => {
               GitHub: <a href='https://github.com/arimah' target='_blank' rel='noopener'>arimah</a>.
             </p>
             <p>
+              Modified for personal use by OMNIMODDER.
+              {' '}
+              GitHub: <a href='https://github.com/omni-modder' target='_blank' rel='noopener'>omni-modder</a>.
+            </p>
+            <p>
               {'Sprites were made by many contributors: '}
               <AttributionsLink value={data.attributions} meta={meta}/>
               {'.'}

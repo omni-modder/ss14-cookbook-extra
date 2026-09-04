@@ -1,49 +1,41 @@
 # SS14 Cookbook (personal fork)
 
-A personal fork of [arimah/ss14-cookbook](https://github.com/arimah/ss14-cookbook),
-the source of the [SS14 Cookbook](https://ss14.recipes). The cookbook is
-arimah's work and all credit for it is theirs. Report bugs in the cookbook
-itself upstream, not here.
+A fork of [arimah/ss14-cookbook](https://github.com/arimah/ss14-cookbook), the
+source of the [SS14 Cookbook](https://ss14.recipes) by Alice Heurlin (arimah).
+Modified from September 2026 as listed below.
 
 Deployed at [recipes.omnibox.fyi](https://recipes.omnibox.fyi).
 
-## Read this before you use any of it
+## Disclaimer
 
-**Modifications to this fork are ENTIRELY vibe-coded through Claude Code**,
-because it is a personal project and I am a noob. I did not write this code, I
-directed an AI to write it and I have not audited all of it. It works for me on
-one machine. That is the whole of the quality bar.
+The changes in this fork are vibe-coded: written by Claude Code under my
+direction, and not reviewed line by line.
 
-Do not fork this fork. If you want a cookbook of your own, start from
-[arimah's repo](https://github.com/arimah/ss14-cookbook), which is written by a
-person who knows what they are doing and comes with real setup instructions.
-Setup instructions have deliberately been removed from this README so nobody
-follows them from here.
+It is provided without warranty of any kind, express or implied, as set out in
+sections 15 and 16 of the AGPL. There is no support and no guarantee of
+availability, and it may be changed or withdrawn at any time. It is not
+affiliated with or endorsed by arimah, Space Station 14, or any of the game
+forks it builds recipes for.
 
-No warranty, no support, no promised uptime, and it may break or vanish without
-notice. Not affiliated with arimah, with any SS14 fork, or with Space Station
-14.
+Issues are disabled on this repository. If a problem also occurs at
+[ss14.recipes](https://ss14.recipes), report it there. Problems specific to
+this fork will not be fixed. If you want a cookbook of your own, start from
+arimah's repository.
 
-## What this fork changes
+## Changes
 
-- Builds recipes for whichever Space Station 14 forks are listed in
-  `sources.yml`. The deployed copy currently tracks
-  [Wayfarer 14](https://github.com/project-wayfarer/wayfarer-14); the config
-  takes any number of forks.
-- Reads the `carnivoreDigestible` and `herbivoreDigestible` stomach whitelists
-  that some forks use to change what a character can eat based on a trait. A
-  diet entry picks one with `whitelist: carnivore | herbivore | special`.
-- Fails on a diet whose whitelist is missing or empty, naming the organ and the
-  YAML field, rather than building a filter that matches no recipes.
-- Serves Noto Sans from the site itself instead of fonts.gstatic.com, so no
-  visitor IP reaches Google.
-- Adds `deploy/`, which runs the site as an unprivileged user behind a
-  Cloudflare Tunnel and rebuilds recipe data weekly. These are notes for
-  operating my own box, not instructions for yours.
+- Builds recipes for the Space Station 14 forks listed in `sources.yml`. The
+  deployed copy tracks [Wayfarer 14](https://github.com/project-wayfarer/wayfarer-14).
+- Reads the `carnivoreDigestible` and `herbivoreDigestible` stomach whitelists,
+  selected per diet with `whitelist: carnivore | herbivore | special`.
+- Fails the build when a diet's whitelist is missing or empty, naming the organ
+  and the field, instead of producing a filter that matches no recipes.
+- Serves Noto Sans from the site rather than fonts.gstatic.com.
+- Adds `deploy/`: the Caddyfile, systemd units and update script for the
+  deployed instance.
 
 ## Licence
 
-AGPLv3, like its parent. See [LICENSE.txt](./LICENSE.txt).
-
-Because this runs as a public network service, the AGPL requires that its
-source be available to users. That is what this repository is for.
+AGPLv3. See [LICENSE.txt](./LICENSE.txt). This fork runs as a public network
+service, so the AGPL requires its source to be offered to its users. The site
+links to this repository for that purpose.

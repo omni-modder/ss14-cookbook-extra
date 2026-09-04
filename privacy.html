@@ -1,73 +1,71 @@
 <!--
-  Accurate for the current build, which self-hosts its font, runs no analytics,
-  sets no cookies and keeps no access logs. Contact address:
-  omniboxpublic@gmail.com.
+  Every claim here is checkable against the deployment: Caddy runs with no `log`
+  directive, the font is served from this origin, and the site is delivered by a
+  Cloudflare Tunnel. If any of that changes, change this first.
 
-  If you serve the site directly instead of through a Cloudflare Tunnel, delete
-  the "Cloudflare" section entirely - it will no longer apply.
-
-  This is an HTML snippet baked in at build time. Edit it, then re-run
-  `npm run build`.
+  Baked into the bundle at build time. Edit, then `npm run build`.
 -->
 <p>
-  This site is a static recipe reference for Space Station 14. There are no
-  accounts, no sign-ups, no cookies, no analytics, and no advertising. Nothing
-  here asks you for personal information, and nothing about you is sold or
-  shared.
+  This site is operated by OMNIMODDER, a private individual, at
+  <a href="mailto:omniboxpublic@gmail.com">omniboxpublic@gmail.com</a>. It is a
+  static reference for Space Station 14 recipes. There are no accounts, no
+  cookies, no analytics and no advertising.
 </p>
 
-<h3>What stays in your browser</h3>
+<h3>Data stored in your browser</h3>
 <p>
-  A few things are saved locally using your browser's
-  <code>localStorage</code>. This never leaves your device and is not visible to
-  the site operator:
+  The site keeps the following in your browser's localStorage:
 </p>
 <ul>
-  <li>Recipes you have marked as favourites</li>
-  <li>Menus you have saved in the menu planner</li>
-  <li>Which notices you have dismissed</li>
-  <li>The date of your first visit, used only to decide whether to show notices about new features</li>
-  <li>Your display and filter settings</li>
+  <li>Recipes marked as favourites</li>
+  <li>Saved menus</li>
+  <li>Dismissed notices</li>
+  <li>The date of your first visit, used to decide whether to display notices</li>
+  <li>Display and filter settings</li>
 </ul>
 <p>
-  Clearing site data for this domain in your browser erases all of it. You can
-  also export and re-import it yourself; that transfer happens entirely between
-  your own browser and whichever copy of the cookbook you point it at.
+  This stays on your device and is not sent anywhere during normal use.
+  Clearing site data for this domain deletes it.
+</p>
+<p>
+  There is one exception. The cookbook can transfer this data between two copies
+  of the site using a migration link, which carries the whole of it as JSON in
+  the address itself, in the form <code>/migrate?import&amp;data=...</code>.
+  Opening such a link sends that data to this site in the request, and to
+  Cloudflare in transit. Nothing is written to disk here, but you should treat a
+  migration link as you would any other URL containing your data. This site
+  accepts migration links; it does not generate them.
 </p>
 
-<h3>What the server keeps</h3>
+<h3>Data I collect</h3>
 <p>
-  Nothing. The web server does not write access logs, so no record of your IP
-  address, your visit or the pages you viewed is stored. The site is a fixed set
-  of files; there is no database and no server-side code that could record
-  anything about you.
+  None on this server. The web server runs without an access log, so it records
+  no IP address, request or timestamp. There is no database and no server-side
+  processing. Aggregate request counts for the domain are visible to me in
+  Cloudflare's dashboard, as described below.
 </p>
 
-<h3>Cloudflare</h3>
+<h3>Third parties</h3>
 <p>
-  This site is delivered through Cloudflare, which handles the connection
-  between your browser and the server. Cloudflare therefore processes your
-  request, including your IP address, in order to route it and to protect the
-  service from attack. Their handling of that data is described in the
+  The site is delivered through Cloudflare Tunnel, so Cloudflare terminates the
+  connection and processes every request, including your IP address, in order to
+  deliver the site and protect it from abuse. See the
   <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>.
-  No other third party is involved: the typeface and every other asset are
-  served from this site itself.
-</p>
-
-<h3>Your rights, and why there is nothing to exercise them against</h3>
-<p>
-  Rights of access, correction, erasure and portability all operate on personal
-  data that someone holds about you. This site holds none: it sets no cookies,
-  runs no analytics, keeps no access logs, and has no accounts, no database and
-  no server-side code. There is no record of your visit to hand over, correct
-  or delete. Everything the site remembers lives in your own browser, and
-  clearing site data removes it.
+  Cloudflare Web Analytics was enabled on this domain until 3 September 2026 and
+  is now off; no analytics script is served.
 </p>
 <p>
-  This is a personal project. It has no staff and no support channel, and it
-  may change or disappear without notice. For questions about this policy,
-  write to
-  <a href="mailto:omniboxpublic@gmail.com">omniboxpublic@gmail.com</a>.
+  No other third party receives data from your use of this site. Noto Sans and
+  every other asset is served from this origin. Links to other sites fall
+  outside this notice, and mail sent to the address above is handled by Google.
 </p>
 
-<p><em>Last updated: 4 September 2026.</em></p>
+<h3>Your rights</h3>
+<p>
+  I hold no personal data about visitors, so requests for access, rectification,
+  erasure or portability have nothing to act on. Correspondence sent to the
+  address above is kept only until it has been answered. You may complain to
+  your national data protection authority.
+</p>
+
+<p><em>Last updated 3 September 2026.</em></p>
