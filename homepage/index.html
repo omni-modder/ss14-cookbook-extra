@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>omnibox.fyi</title>
-<meta name="description" content="A small index of services running on omnibox.fyi.">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23222528'/><rect x='7' y='11' width='18' height='13' rx='2' fill='none' stroke='%234f9d88' stroke-width='2'/><path d='M7 15h18M13 11V8h6v3' fill='none' stroke='%234f9d88' stroke-width='2'/></svg>">
 <style>
@@ -16,9 +15,6 @@
     --muted: #767e87;
     --line: #d9dde1;
     --accent: #2f7d6b;
-    --accent-soft: #e4f0ec;
-    --live: #2f7d6b;
-    --radius: 10px;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -30,8 +26,6 @@
       --muted: #858d97;
       --line: #2c3037;
       --accent: #5fb5a0;
-      --accent-soft: #1c2a27;
-      --live: #5fb5a0;
     }
   }
 
@@ -43,8 +37,6 @@
     --muted: #858d97;
     --line: #2c3037;
     --accent: #5fb5a0;
-    --accent-soft: #1c2a27;
-    --live: #5fb5a0;
   }
 
   * { box-sizing: border-box; }
@@ -66,46 +58,33 @@
   }
 
   .wrap {
-    max-width: 46rem;
+    max-width: 40rem;
     margin: 0 auto;
     padding: 4rem 1.25rem 5rem;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 2rem;
   }
-
-  header { display: flex; flex-direction: column; gap: .6rem; }
 
   h1 {
     margin: 0;
-    font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem);
+    font-size: clamp(1.8rem, 1.5rem + 1.4vw, 2.3rem);
     font-weight: 600;
     letter-spacing: -0.02em;
   }
   h1 .tld { color: var(--muted); font-weight: 400; }
 
-  .tagline { margin: 0; color: var(--ink-2); max-width: 46ch; }
-
-  h2 {
-    margin: 0;
-    font-size: .74rem;
-    text-transform: uppercase;
-    letter-spacing: .14em;
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .services { display: flex; flex-direction: column; gap: .9rem; }
+  .services { display: flex; flex-direction: column; gap: .8rem; }
 
   .service {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: .35rem 1rem;
+    gap: .3rem 1rem;
     align-items: baseline;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.15rem 1.3rem;
+    border-radius: 10px;
+    padding: 1.05rem 1.25rem;
     text-decoration: none;
     color: inherit;
     transition: border-color .15s ease, transform .15s ease;
@@ -116,54 +95,19 @@
   }
   .service:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  .service .name {
-    font-size: 1.12rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .service .host {
-    font-size: .82rem;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-
+  .service .name { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; }
+  .service .host { font-size: .8rem; color: var(--accent); white-space: nowrap; }
   .service .what {
     grid-column: 1 / -1;
     color: var(--ink-2);
-    font-size: .94rem;
+    font-size: .92rem;
     margin: 0;
   }
 
-  .status {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    font-size: .74rem;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: .3rem;
+  @media (max-width: 30rem) {
+    .service { grid-template-columns: 1fr; }
+    .service .host { white-space: normal; }
   }
-  .dot {
-    width: .5rem;
-    height: .5rem;
-    border-radius: 50%;
-    background: var(--live);
-    flex: none;
-  }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding-top: 1.4rem;
-    color: var(--muted);
-    font-size: .86rem;
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-  }
-  footer a { color: var(--accent); }
 
   @media (prefers-reduced-motion: reduce) {
     .service { transition: none; }
@@ -174,41 +118,15 @@
 <body>
   <div class="wrap">
 
-    <header>
-      <h1 class="mono">omnibox<span class="tld">.fyi</span></h1>
-      <p class="tagline">
-        A personal box running a handful of small things. Whatever is currently
-        up is listed below.
-      </p>
-    </header>
+    <h1 class="mono">omnibox<span class="tld">.fyi</span></h1>
 
-    <section class="services">
-      <h2>Running</h2>
-
+    <div class="services">
       <a class="service" href="https://recipes.omnibox.fyi">
         <span class="name">SS14 Cookbook</span>
         <span class="host mono">recipes.omnibox.fyi</span>
-        <p class="what">
-          Every cooking, baking, mixing and assembling recipe in
-          <strong>Wayfarer&nbsp;14</strong>, searchable and filterable &mdash;
-          including which dishes suit the Carnivore and Herbivore quirks.
-          Recipe data is regenerated from the game source each week.
-        </p>
-        <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
+        <p class="what">Searchable cooking recipes for Space Station 14.</p>
       </a>
-    </section>
-
-    <footer>
-      <p style="margin:0">
-        Run for personal use. No accounts, no tracking, no guarantees of uptime.
-      </p>
-      <p style="margin:0">
-        The cookbook is a fork of
-        <a href="https://github.com/arimah/ss14-cookbook">arimah/ss14-cookbook</a>
-        (AGPLv3); this copy's source is
-        <a href="https://github.com/omni-modder/ss14-cookbook-extra">on GitHub</a>.
-      </p>
-    </footer>
+    </div>
 
   </div>
 </body>

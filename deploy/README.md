@@ -1,15 +1,15 @@
 # Deploying this cookbook
 
 Runs on a shared Linux box as an **unprivileged user**, behind a Cloudflare
-Tunnel, rebuilding its own recipe data weekly. Nothing here needs root except
-one single command (see below).
+Tunnel, rebuilding its own recipe data weekly. Nothing here needs root except one
+command, listed below.
 
 Serves two hostnames from one tunnel:
 
 | Hostname | Port | Content |
 |---|---|---|
 | `recipes.omnibox.fyi` | 8080 | the cookbook |
-| `omnibox.fyi` | 8081 | `homepage/` — a service index |
+| `omnibox.fyi` | 8081 | `homepage/`. a service index |
 
 ## Files
 
@@ -53,7 +53,7 @@ git clone https://github.com/omni-modder/ss14-cookbook-extra.git ~/ss14/cookbook
 ```
 
 Then install the runtimes into `~/bin` (Node from nodejs.org, Caddy and
-cloudflared from their GitHub releases — all static, all userspace), clone
+cloudflared from their GitHub releases, all static and all userspace), clone
 Wayfarer into `~/ss14/cookbook-sources/wayfarer`, link the unit files into
 `~/.config/systemd/user/`, and enable them.
 
@@ -80,9 +80,9 @@ ingress:
   - service: http_status:404
 ```
 
-No DNS record points at this machine and no inbound port is opened, so a
-changing public IP needs no dynamic DNS — the tunnel dials out and reconnects
-on its own.
+No DNS record points at this machine and the tunnel opens no inbound port, so
+a changing public IP needs no dynamic DNS. cloudflared dials out and
+reconnects on its own.
 
 ## Checking on it
 
@@ -98,6 +98,6 @@ curl -I http://localhost:8080                  # is Caddy serving?
 
 `sources.yml`, `.env` and `privacy.html` are in the upstream `.gitignore` but
 are committed here, because the box builds from a git clone and would otherwise
-produce a site with no fork configured and no privacy policy. None of them
-contain secrets — keep it that way. A Cloudflare token, if one is ever needed,
+produce a site with no fork configured and no privacy policy. None of them contains a
+secret. Keep it that way. A Cloudflare token, if one is ever needed,
 belongs in a systemd drop-in rather than in `.env`.

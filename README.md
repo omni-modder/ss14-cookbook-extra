@@ -1,30 +1,34 @@
 > ### This is a fork
 >
-> This repository is a personal fork of
-> [**arimah/ss14-cookbook**](https://github.com/arimah/ss14-cookbook), the
-> source of the [SS14 Cookbook](https://ss14.recipes). All credit for the
-> cookbook belongs to [arimah](https://github.com/arimah); please direct bug
-> reports about the cookbook itself upstream rather than here.
+> A personal fork of [arimah/ss14-cookbook](https://github.com/arimah/ss14-cookbook),
+> the source of the [SS14 Cookbook](https://ss14.recipes). The cookbook is
+> arimah's work. Report bugs in the cookbook itself upstream, not here.
 >
-> **What this fork changes**
+> **Changes in this fork**
 >
-> - Generates recipes for [Wayfarer 14](https://github.com/project-wayfarer/wayfarer-14)
->   instead of the forks upstream ships with.
-> - Adds support for Wayfarer's `carnivoreDigestible` / `herbivoreDigestible`
->   stomach whitelists, so Carnivore and Herbivore quirk diets appear as recipe
->   filters. A special diet may now select which whitelist it reads via
->   `whitelist: carnivore | herbivore | special` in `sources.yml`.
-> - Self-hosts the Noto Sans webfont rather than loading it from Google Fonts,
->   so no visitor IP is disclosed to a third party.
-> - Adds `deploy/`, tooling for running the site on a small Linux VM that
->   rebuilds its own recipe data on a schedule.
+> - Builds recipes for whichever Space Station 14 forks are listed in
+>   `sources.yml`. The deployed copy currently tracks
+>   [Wayfarer 14](https://github.com/project-wayfarer/wayfarer-14); the config
+>   takes any number of forks.
+> - Reads the `carnivoreDigestible` and `herbivoreDigestible` stomach
+>   whitelists that some forks use to change what a character can eat based on
+>   a trait. A diet entry picks one with
+>   `whitelist: carnivore | herbivore | special`.
+> - Fails on a diet whose whitelist is missing or empty, naming the organ and
+>   the YAML field, rather than building a filter that matches no recipes.
+> - Serves Noto Sans from the site itself instead of fonts.gstatic.com, so no
+>   visitor IP reaches Google.
+> - Adds `deploy/`, which runs the site as an unprivileged user behind a
+>   Cloudflare Tunnel and rebuilds recipe data weekly.
 >
-> **No guarantees.** This is run for personal use. It comes with no warranty,
-> no support, and no promise of uptime, accuracy or continued existence. It is
-> not affiliated with arimah, with Wayfarer 14, or with Space Station 14.
+> **Written with Claude Code.** Anthropic's Claude Code made these changes,
+> working from my direction. Read the diffs before you trust them.
 >
-> Licensed under the **AGPLv3**, like its parent. Deployed at
-> [cookbook.omnibox.fyi](https://cookbook.omnibox.fyi).
+> **No guarantees.** Personal use. No warranty, no support, no promised uptime.
+> Not affiliated with arimah, with any SS14 fork, or with Space Station 14.
+>
+> AGPLv3, like its parent. Deployed at
+> [recipes.omnibox.fyi](https://recipes.omnibox.fyi).
 
 ---
 
