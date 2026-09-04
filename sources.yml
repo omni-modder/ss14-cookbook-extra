@@ -147,3 +147,123 @@ wayfarer:
     FoodAloe: [0, -4]
     AloeCream: [0, -2]
     DrinkShaker: [0, 3]
+
+# LoneStar Frontier. Also Frontier-derived, so the same cooking methods and
+# microwave recipe types apply, with three differences from Wayfarer: it has no
+# Flavorol reagent, no OutlawAssembler recipes, and no carnivore/herbivore
+# stomach whitelists. It does add an Avali diet that Wayfarer lacks.
+lonestar:
+  name: "LoneStar"
+  description: "Frontier-derived fork run by LoneStar SS14."
+  path: "../cookbook-sources/lonestar"
+  repo: "LoneStarSS14/lonestar-frontier"
+  methodEntities:
+    microwave: KitchenMicrowave
+    mix: LargeBeaker
+    cut: KitchenKnife
+    roll: RollingPin
+    heat: KitchenElectricGrill
+    heatMixture: ChemistryHotplate
+    stir: Spoon
+    shake: DrinkShaker
+    construct: ClothingHeadHatChef # general recipes
+    deepFry: KitchenDeepFryer # inherited from Frontier
+  mixFillState: beakerlarge4
+  microwaveRecipeTypes:
+    Microwave:
+      default: true
+      machine: KitchenMicrowave
+      verb: "Microwave"
+      filterSummary: "microwave"
+    Oven:
+      machine: KitchenElectricRange
+      verb: "Bake"
+      filterSummary: "oven"
+    Assembler:
+      machine: KitchenAssembler
+      verb: "Assemble"
+      filterSummary: "food-o-mat"
+    MedicalAssembler:
+      machine: MedicalAssembler
+      verb: "Medical"
+      filterSummary: "medical assembler"
+  # As in Wayfarer, the reptilian whitelist is commented out and the vox one
+  # only lists Trash, so neither makes a useful filter. Avali is specific to
+  # this fork.
+  specialDiets:
+    - organ: OrganMothStomach
+      color: "#e3c7aa"
+      hint: "Moths can eat this food."
+      filterName: "Moth-edible"
+      filterSummary: "moth-edible"
+    - organ: OrganFeroxiStomach
+      color: "#8db9d6"
+      hint: "Feroxi can eat this food."
+      filterName: "Feroxi-edible"
+      filterSummary: "feroxi-edible"
+    - organ: OrganAvaliStomach
+      color: "#c8a2c8"
+      hint: "Avali can eat this food."
+      filterName: "Avali-edible"
+      filterSummary: "avali-edible"
+  specialReagents:
+    - id: Theobromine
+      color: "#b9643b"
+      hint: "This food contains theobromine, poisonous to some species."
+      filterName: "Contains Theobromine"
+      filterSummary: "theobromine-containing"
+  sortingIdRewrites:
+    - "rewrites_base.yml"
+    - "rewrites_frontier.yml"
+  ignoredRecipes:
+    - NFRecipeBuildABuddyHuman
+    - NFRecipeBuildABuddyGoblin
+    - NFRecipeBuildABuddyReptilian
+    - NFRecipeBuildABuddySlime
+    - NFRecipeBuildABuddyVulpkanin
+  ignoredSpecialRecipes:
+    - heat!FoodEggChickenFertilized
+    - heat!FoodEggDuckFertilized
+  ignoredFoodSequenceElements:
+    - FoodExtradimensionalOrange
+    - MobMouseDead
+    - MobMouse1
+    - MobMouse2
+    - MobMouseCancer
+    - MobMouseAdmeme
+    - FoodFakeCapfruit
+    - Hairball
+    - OrganDionaBrain
+    - OrganDionaBrainNymph
+    - OrganGoblinBrain
+    - OrganShelegBrain
+    - OrganHumanBrain
+    - SentientSlimeCore
+    - SentientSlimesCore
+  ignoreSourcesOf:
+    - Blood
+    - Nutriment
+    - Vitamin
+    - Water
+    - Chlorine
+    - Gold
+    - Nothing
+    - Saline
+    - UncookedAnimalProteins
+    - Wine
+  forceIncludeReagentSources:
+    Egg: [FoodEgg]
+    Butter: [FoodButter, FoodButterSlice, FoodCannabisButter]
+    THC: [FoodCannabisButter]
+  # Same pre-update microwave sprite as Wayfarer: content sits 10px high in its
+  # 32x32 box, measured rather than assumed.
+  spriteOffsets:
+    KitchenMicrowave: [0, 5]
+    KitchenElectricGrill: [0, 5]
+    KitchenAssembler: [0, 5]
+    ChemistryHotplate: [0, 5]
+    FoodBurgerSuper: [0, 5]
+    FoodBurgerBig: [0, 4]
+    FoodAloe: [0, -4]
+    AloeCream: [0, -2]
+    DrinkShaker: [0, 3]

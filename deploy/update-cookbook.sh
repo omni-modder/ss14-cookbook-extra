@@ -14,13 +14,19 @@ SS14_DIR="${SS14_DIR:-$HOME/ss14}"
 WEB_ROOT="${WEB_ROOT:-$HOME/www/recipes}"
 HOME_ROOT="${HOME_ROOT:-$HOME/www/home}"
 COOKBOOK="$SS14_DIR/cookbook"
-WAYFARER="$SS14_DIR/cookbook-sources/wayfarer"
 
 echo "--- $(date -Is) starting update"
 
-echo "--- pulling Wayfarer"
-git -C "$WAYFARER" fetch --depth 1 origin HEAD
-git -C "$WAYFARER" reset --hard FETCH_HEAD
+# Every checkout under cookbook-sources is a game fork the cookbook builds from.
+# Iterating the directory means adding a fork to sources.yml and cloning it is
+# all that is needed; this script does not have to learn its name.
+echo "--- pulling game sources"
+for src in "$SS14_DIR"/cookbook-sources/*/; do
+  [ -d "$src/.git" ] || continue
+  echo "    $(basename "$src")"
+  git -C "$src" fetch --depth 1 origin HEAD
+  git -C "$src" reset --hard FETCH_HEAD
+done
 
 echo "--- pulling cookbook"
 git -C "$COOKBOOK" pull --ff-only || echo "    (no fast-forward available, keeping local state)"
