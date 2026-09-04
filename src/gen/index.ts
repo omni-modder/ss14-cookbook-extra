@@ -129,11 +129,8 @@ const buildFork = async (id: string, fork: ForkInfo): Promise<ProcessedGameData>
   }
   if (dangling.length > 0) {
     throw new Error(
-      `Fork '${id}': ${dangling.length} recipe ingredient(s) refer to entities that were not emitted:
-  ${
-        dangling.join('
-  ')
-      }`
+      `Fork '${id}': ${dangling.length} recipe ingredient(s) name entities `
+      + `that were not emitted: ${dangling.join('; ')}`
     );
   }
 
