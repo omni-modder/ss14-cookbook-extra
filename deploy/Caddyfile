@@ -27,9 +27,13 @@
 	@immutable path /assets/* /data/data_*.json /data/sprites_*.webp /fonts/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
-	# ...but these two name the hashed files, so they must never go stale.
-	header /data/index.json Cache-Control "no-cache"
-	header /index.html      Cache-Control "no-cache"
+	# Everything else must never go stale, because it is what *names* the
+	# hashed files: index.json points at the current recipe data, and the HTML
+	# references the current bundle. Matching the exact inverse of @immutable
+	# rather than listing paths - a request for "/" is served index.html but is
+	# not the path "/index.html", and a deep link is neither.
+	@volatile not path /assets/* /data/data_*.json /data/sprites_*.webp /fonts/*
+	header @volatile Cache-Control "no-cache"
 
 	header {
 		X-Content-Type-Options nosniff

@@ -42,6 +42,12 @@ mkdir -p "$WEB_ROOT" "$HOME_ROOT"
 cp -a public/. "$WEB_ROOT"/
 cp -a homepage/. "$HOME_ROOT"/
 
+# notices.json is site config, not generated output, and upstream's .gitignore
+# excludes public/data/*.json - so it ships from deploy/ instead. Without it the
+# SPA fallback answers the fetch with index.html and the app logs a JSON parse
+# error on every page load.
+cp -a deploy/notices.json "$WEB_ROOT/data/notices.json"
+
 # Keep the current generation plus one previous. Browsers with a stale tab open
 # still resolve; the directory does not grow without bound.
 cd "$WEB_ROOT/data"
