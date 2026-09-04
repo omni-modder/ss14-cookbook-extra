@@ -24,8 +24,7 @@ arimah's repository.
 
 ## Changes
 
-- Builds recipes for the Space Station 14 forks listed in `sources.yml`. The
-  deployed copy tracks [Wayfarer 14](https://github.com/project-wayfarer/wayfarer-14).
+- Builds recipes for the Space Station 14 forks listed in `sources.yml`.
 - Reads the `carnivoreDigestible` and `herbivoreDigestible` stomach whitelists,
   selected per diet with `whitelist: carnivore | herbivore | special`.
 - Fails the build when a diet's whitelist is missing or empty, naming the organ
