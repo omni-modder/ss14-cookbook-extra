@@ -1,5 +1,5 @@
 [Unit]
-Description=Rebuild SS14 Cookbook recipe data from upstream Wayfarer
+Description=Rebuild SS14 Cookbook recipe data from upstream game sources
 
 [Service]
 Type=oneshot

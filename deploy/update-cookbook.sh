@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Refresh recipe data from upstream Wayfarer and publish it.
+# Refresh recipe data from the upstream game sources and publish it.
 #
 # Runs unprivileged from a systemd --user timer. Every step happens before the
 # web root is touched, so a bad upstream commit or a failed build leaves the
