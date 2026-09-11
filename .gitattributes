@@ -3,10 +3,9 @@
 # gloriously unhelpful "bad interpreter: /bin/bash^M".
 * text=auto eol=lf
 
-# Shell scripts, the Caddyfile and systemd units are executed on the VM.
+# Shell scripts and systemd units are executed on the VM.
 *.sh            text eol=lf
 *.yml           text eol=lf
-deploy/Caddyfile text eol=lf
 deploy/*.service text eol=lf
 deploy/*.timer   text eol=lf
 

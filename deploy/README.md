@@ -1,50 +1,51 @@
 # Deploying this cookbook
 
-Runs on a shared Linux box as an **unprivileged user**, behind a Cloudflare
-Tunnel, rebuilding its own recipe data weekly. Nothing here needs root except one
-command, listed below.
-
-Serves two hostnames from one tunnel:
-
-| Hostname | Port | Content |
-|---|---|---|
-| `recipes.omnibox.fyi` | 8080 | the cookbook |
-| `omnibox.fyi` | 8081 | `homepage/`. a service index |
+The deployed instance runs on a shared Linux box as an unprivileged user and
+rebuilds its recipe data weekly. The web server and Cloudflare Tunnel in front
+of it belong to the host and are configured outside this repository.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `Caddyfile` | Static serving for both sites. No access logging, by design. |
-| `update-cookbook.sh` | Pulls Wayfarer, rebuilds, publishes. Aborts before touching the live site if anything fails. |
-| `systemd/*.service`, `*.timer` | `systemctl --user` units: Caddy, the tunnel, and the weekly refresh. |
+| `update-cookbook.sh` | Pulls every fork checkout, rebuilds, publishes to `~/www/recipes`. A failed build leaves the live site alone. |
+| `systemd/ss14-cookbook-update.*` | `systemctl --user` units for the weekly refresh. |
+| `notices.json` | Site notices, copied into the published data on each refresh. |
 
 ## Layout
 
 ```
-~/bin/                       node, npm, caddy, cloudflared  (static binaries)
+~/bin/                       node, npm, npx
 ~/opt/node/                  Node runtime
 ~/ss14/cookbook/             this repo
-~/ss14/cookbook-sources/     Wayfarer checkout
+~/ss14/cookbook-sources/     one checkout per fork in sources.yml
 ~/www/recipes/               published cookbook
-~/www/home/                  published service index
-~/.config/systemd/user/      unit files
+~/.config/systemd/user/      unit files, linked from systemd/
 ```
 
-Everything lives under `$HOME`. There is no `/var/www`, no apt package and no
-system service, because this account has no root.
+Everything lives under `$HOME`. The account has no root.
+
+## What the web server must do
+
+- Serve `~/www/recipes` as static files.
+- Answer any path that is not a file with `index.html`, so a link straight to a
+  recipe loads the app.
+- Send `Cache-Control: public, max-age=31536000, immutable` for `/assets/*`,
+  `/data/data_*.json`, `/data/sprites_*.webp` and `/fonts/*`. Their filenames
+  carry a content hash.
+- Send `Cache-Control: no-cache` for everything else. `index.html` and
+  `data/index.json` name the current hashed files, so they must never go stale.
+- Write no access log. `privacy.html` says the server records no IP address,
+  request or timestamp.
 
 ## The one privileged command
 
-User services stop when your last session ends, unless lingering is enabled.
-Without this, the site goes down when you log out and does not come back on
-reboot:
+User services stop when the account's last session ends, unless lingering is
+enabled. Without it the weekly refresh does not run:
 
 ```bash
-sudo loginctl enable-linger recipes
+sudo loginctl enable-linger <account>
 ```
-
-That is the only root this deployment needs, ever.
 
 ## Install
 
@@ -52,46 +53,17 @@ That is the only root this deployment needs, ever.
 git clone https://github.com/omni-modder/ss14-cookbook-extra.git ~/ss14/cookbook
 ```
 
-Then install the runtimes into `~/bin` (Node from nodejs.org, Caddy and
-cloudflared from their GitHub releases, all static and all userspace), clone
-Wayfarer into `~/ss14/cookbook-sources/wayfarer`, link the unit files into
-`~/.config/systemd/user/`, and enable them.
-
-## Tunnel
-
-```bash
-cloudflared tunnel login
-cloudflared tunnel create omnibox
-cloudflared tunnel route dns omnibox recipes.omnibox.fyi
-cloudflared tunnel route dns omnibox omnibox.fyi
-```
-
-`~/.cloudflared/config.yml`:
-
-```yaml
-tunnel: omnibox
-credentials-file: /home/recipes/.cloudflared/<TUNNEL-UUID>.json
-
-ingress:
-  - hostname: recipes.omnibox.fyi
-    service: http://localhost:8080
-  - hostname: omnibox.fyi
-    service: http://localhost:8081
-  - service: http_status:404
-```
-
-No DNS record points at this machine and the tunnel opens no inbound port, so
-a changing public IP needs no dynamic DNS. cloudflared dials out and
-reconnects on its own.
+Then unpack Node from nodejs.org into `~/opt/node` and link `node`, `npm` and
+`npx` into `~/bin`. Clone each fork in `sources.yml` into
+`~/ss14/cookbook-sources/<id>`, link the two unit files into
+`~/.config/systemd/user/`, and enable the timer.
 
 ## Checking on it
 
 ```bash
-systemctl --user status caddy cloudflared
 systemctl --user list-timers ss14-cookbook-update
 journalctl --user -u ss14-cookbook-update -n 50
 systemctl --user start ss14-cookbook-update    # refresh now
-curl -I http://localhost:8080                  # is Caddy serving?
 ```
 
 ## Config files this needs

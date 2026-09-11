@@ -30,7 +30,7 @@ arimah's repository.
 - Fails the build when a diet's whitelist is missing or empty, naming the organ
   and the field, instead of producing a filter that matches no recipes.
 - Serves Noto Sans from the site rather than fonts.gstatic.com.
-- Adds `deploy/`: the Caddyfile, systemd units and update script for the
+- Adds `deploy/`: the update script and systemd units that refresh the
   deployed instance.
 
 ## Licence

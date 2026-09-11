@@ -12,7 +12,6 @@ export PATH="$HOME/bin:$PATH"
 
 SS14_DIR="${SS14_DIR:-$HOME/ss14}"
 WEB_ROOT="${WEB_ROOT:-$HOME/www/recipes}"
-HOME_ROOT="${HOME_ROOT:-$HOME/www/home}"
 COOKBOOK="$SS14_DIR/cookbook"
 
 echo "--- $(date -Is) starting update"
@@ -55,9 +54,8 @@ done
 
 # Only now, with a complete build in hand, touch what the public sees.
 echo "--- publishing"
-mkdir -p "$WEB_ROOT" "$HOME_ROOT"
+mkdir -p "$WEB_ROOT"
 cp -a public/. "$WEB_ROOT"/
-cp -a homepage/. "$HOME_ROOT"/
 
 # notices.json is site config, not generated output, and upstream's .gitignore
 # excludes public/data/*.json - so it ships from deploy/ instead. Without it the
