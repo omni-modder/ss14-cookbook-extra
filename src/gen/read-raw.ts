@@ -69,8 +69,11 @@ const customTags: CollectionTag[] = [
   typeTag('IngredientsWithTags'),
 ];
 
+// nodir because a fork may have a DIRECTORY named like a YAML file: LoneStar
+// has one called mercenaries.yml. glob matches those by name, and reading one
+// throws EISDIR. The real YAML inside such a directory still matches on its own.
 export const findResourceFiles = (prototypeDir: string): string[] =>
-  globSync('**/*.yml', { cwd: prototypeDir })
+  globSync('**/*.yml', { cwd: prototypeDir, nodir: true })
     .map(filePath => resolve(prototypeDir, filePath))
 
 export const readRawGameData = (yamlPaths: string[]): RawGameData => {
