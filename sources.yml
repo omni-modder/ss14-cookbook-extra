@@ -62,13 +62,34 @@ wayfarer:
       hint: "Feroxi can eat this food."
       filterName: "Feroxi-edible"
       filterSummary: "feroxi-edible"
-    # Wayfarer carried carnivore and herbivore diets here until 2026-12,
-    # read off OrganHumanStomach through its carnivoreDigestible and
-    # herbivoreDigestible whitelists. Both fields are gone from the fork:
-    # OrganHumanStomach now has carnivoreIndigestible (Fruit, Vegetable,
-    # Flower, Ambrosia) and herbivoreIndigestible (Meat), which name what each
-    # diet cannot eat. A blocklist cannot drive a whitelist filter, so both
-    # diets are dropped until the generator can invert one.
+    # Wayfarer replaced its carnivoreDigestible and herbivoreDigestible
+    # whitelists with carnivoreIndigestible (Fruit, Vegetable, Flower,
+    # Ambrosia) and herbivoreIndigestible (Meat) in late 2026. Those are
+    # blacklists, so these two filters select food the eater CANNOT have and
+    # the hints are worded as prohibitions. Nothing inverts the match.
+    #
+    # Two things checked at commit 5537ab005 before writing this. Both fields
+    # apply to the Carnivore and Herbivore traits from _WF/Traits/quirks.yml,
+    # not to any species, which is why the hints name the trait. And all eight
+    # organs that define them (human, moth, vox, aurelian vox, avali, animal
+    # and both IPC stomachs) carry the identical two lists, so one filter per
+    # trait is correct for every species rather than only for humans.
+    #
+    # Wayfarer's IngestionSystem refuses the meal with a popup. It does not
+    # injure the character, so these filters must not be read as a hazard
+    # warning.
+    - organ: OrganHumanStomach
+      whitelist: carnivoreBlocked
+      color: "#a13d2d"
+      hint: "A character with the Carnivore trait cannot eat this food."
+      filterName: "Carnivore-inedible"
+      filterSummary: "carnivore-inedible"
+    - organ: OrganHumanStomach
+      whitelist: herbivoreBlocked
+      color: "#4f8f3a"
+      hint: "A character with the Herbivore trait cannot eat this food."
+      filterName: "Herbivore-inedible"
+      filterSummary: "herbivore-inedible"
   specialReagents:
     - id: Flavorol
       color: "#775441"

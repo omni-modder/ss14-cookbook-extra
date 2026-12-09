@@ -394,12 +394,16 @@ const resolveSprite = (
 /**
  * Every digestion whitelist we read off a `Stomach`, paired with the component
  * field it comes from. Carnivore and herbivore are Wayfarer-only; forks without
- * them simply never define those fields, leaving the whitelists null.
+ * them simply never define those fields, leaving the whitelists null. The
+ * `*Indigestible` fields are blacklists, so a match means the opposite of the
+ * others; see `StomachWhitelistKind`.
  */
 const StomachWhitelists = [
   ['special', 'specialDigestible'],
   ['carnivore', 'carnivoreDigestible'],
   ['herbivore', 'herbivoreDigestible'],
+  ['carnivoreBlocked', 'carnivoreIndigestible'],
+  ['herbivoreBlocked', 'herbivoreIndigestible'],
 ] as const satisfies readonly (readonly [
   StomachWhitelistKind,
   keyof StomachComponent
@@ -415,6 +419,8 @@ const resolveStomach = (
       special: null,
       carnivore: null,
       herbivore: null,
+      carnivoreBlocked: null,
+      herbivoreBlocked: null,
     };
   }
 

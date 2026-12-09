@@ -146,6 +146,21 @@ export interface StomachComponent {
    * Wayfarer.
    */
   readonly herbivoreDigestible?: EntityWhitelist;
+  /**
+   * Foods the stomach CANNOT digest when the eater has the Carnivore trait.
+   * A blacklist, unlike every other field here: Wayfarer replaced
+   * `carnivoreDigestible` with this in late 2026.
+   *
+   * Wayfarer.
+   */
+  readonly carnivoreIndigestible?: EntityWhitelist;
+  /**
+   * Foods the stomach CANNOT digest when the eater has the Herbivore trait.
+   * Also a blacklist; see `carnivoreIndigestible`.
+   *
+   * Wayfarer.
+   */
+  readonly herbivoreIndigestible?: EntityWhitelist;
 }
 
 export interface EntityWhitelist {

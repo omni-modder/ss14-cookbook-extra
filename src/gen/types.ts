@@ -47,6 +47,9 @@ export interface SpecialDiet extends SpecialCommon {
   /**
    * Which of the organ's digestion whitelists this diet reads.
    *
+   * The `*Blocked` kinds read a blacklist, so the diet matches food the eater
+   * cannot have. Word the hint and the filter name to match.
+   *
    * Optional. Default value: 'special'
    */
   readonly whitelist?: StomachWhitelistKind;
@@ -224,17 +227,31 @@ export interface ResolvedConstruction {
 /**
  * Selects which of a stomach's digestion whitelists a special diet reads.
  *
- * `carnivore` and `herbivore` are Wayfarer-specific: that fork swaps out the
+ * `carnivore` and `herbivore` are Wayfarer-specific: that fork swapped out the
  * stomach's whitelist depending on whether the eater has the Carnivore or
  * Herbivore trait. Everything else uses `special`.
+ *
+ * `carnivoreBlocked` and `herbivoreBlocked` read what Wayfarer replaced those
+ * with in late 2026, `carnivoreIndigestible` and `herbivoreIndigestible`. Those
+ * two fields are blacklists: a food that matches is one the eater CANNOT have.
+ * Nothing downstream inverts the match, so a diet pointed at one selects
+ * forbidden food and its hint and filter name have to say so.
  */
-export type StomachWhitelistKind = 'special' | 'carnivore' | 'herbivore';
+export type StomachWhitelistKind =
+  | 'special'
+  | 'carnivore'
+  | 'herbivore'
+  | 'carnivoreBlocked'
+  | 'herbivoreBlocked'
+  ;
 
 /** The `Stomach` component field each whitelist kind is read from. */
 export const StomachWhitelistField: Readonly<Record<StomachWhitelistKind, string>> = {
   special: 'specialDigestible',
   carnivore: 'carnivoreDigestible',
   herbivore: 'herbivoreDigestible',
+  carnivoreBlocked: 'carnivoreIndigestible',
+  herbivoreBlocked: 'herbivoreIndigestible',
 };
 
 export interface ResolvedStomachWhitelist {
