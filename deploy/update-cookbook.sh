@@ -19,12 +19,25 @@ echo "--- $(date -Is) starting update"
 # Every checkout under cookbook-sources is a game fork the cookbook builds from.
 # Iterating the directory means adding a fork to sources.yml and cloning it is
 # all that is needed; this script does not have to learn its name.
+#
+# A source that cannot be fetched no longer stops the run. One upstream going
+# private, changing host or being briefly unreachable used to end the script at
+# its `git fetch`, so NO fork was rebuilt and the site went stale with nothing
+# to show for it: that is how eight weekly runs were lost in late 2026. Such a
+# fork is now built from the checkout already on disk, and the run exits
+# non-zero at the end so the unit's status still reports it.
 echo "--- pulling game sources"
+stale=""
 for src in "$SS14_DIR"/cookbook-sources/*/; do
   [ -d "$src/.git" ] || continue
-  echo "    $(basename "$src")"
-  git -C "$src" fetch --depth 1 origin HEAD
-  git -C "$src" reset --hard FETCH_HEAD
+  id=$(basename "$src")
+  echo "    $id"
+  if git -C "$src" fetch --depth 1 origin HEAD &&
+     git -C "$src" reset --hard FETCH_HEAD; then
+    continue
+  fi
+  echo "!!! $id: fetch failed, building from $(git -C "$src" log -1 --format='%h of %cs')"
+  stale="$stale $id"
 done
 
 echo "--- pulling cookbook"
@@ -81,3 +94,11 @@ for id in $(ls data_*.json 2>/dev/null | sed -E 's/^data_(.+)\.[^.]+\.json$/\1/'
 done
 
 echo "--- $(date -Is) done"
+
+# Everything above has been published. Fail the unit anyway if a source could
+# not be updated, because the unit's status is the only standing signal that
+# one of them has gone bad.
+if [ -n "$stale" ]; then
+  echo "!!! published, but these sources could not be updated:$stale"
+  exit 1
+fi
