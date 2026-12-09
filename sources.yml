@@ -62,21 +62,13 @@ wayfarer:
       hint: "Feroxi can eat this food."
       filterName: "Feroxi-edible"
       filterSummary: "feroxi-edible"
-    # Wayfarer's Carnivore/Herbivore quirks swap out the stomach's whitelist,
-    # so these read the same base organ through a different field.
-    # OrganHumanStomach is what almost every playable species inherits.
-    - organ: OrganHumanStomach
-      whitelist: carnivore
-      color: "#a13d2d"
-      hint: "Carnivores can eat this food."
-      filterName: "Carnivore-edible"
-      filterSummary: "carnivore-edible"
-    - organ: OrganHumanStomach
-      whitelist: herbivore
-      color: "#4f8f3a"
-      hint: "Herbivores can eat this food."
-      filterName: "Herbivore-edible"
-      filterSummary: "herbivore-edible"
+    # Wayfarer carried carnivore and herbivore diets here until 2026-12,
+    # read off OrganHumanStomach through its carnivoreDigestible and
+    # herbivoreDigestible whitelists. Both fields are gone from the fork:
+    # OrganHumanStomach now has carnivoreIndigestible (Fruit, Vegetable,
+    # Flower, Ambrosia) and herbivoreIndigestible (Meat), which name what each
+    # diet cannot eat. A blocklist cannot drive a whitelist filter, so both
+    # diets are dropped until the generator can invert one.
   specialReagents:
     - id: Flavorol
       color: "#775441"
