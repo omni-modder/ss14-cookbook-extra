@@ -1,6 +1,6 @@
 import { customAlphabet } from 'nanoid';
 import { Ref, RefObject, useMemo } from 'react';
-import { Recipe } from '../types';
+import { Recipe, RepoHost } from '../types';
 import { DisplayMethod } from './types';
 
 export const NeutralCollator = new Intl.Collator('en-US');
@@ -224,15 +224,26 @@ const genId = customAlphabet(
  */
 export const useUniqueId = (): string => useMemo(genId, []);
 
-export const GitHubCommitUrl = (repo: string, commit: string): string =>
-  `https://github.com/${repo}/tree/${commit}`;
+// GitLab puts ref-scoped paths behind `/-/`, GitHub does not.
+const repoRoot = (repo: string, host: RepoHost | undefined): string =>
+  host === 'gitlab'
+    ? `https://gitlab.com/${repo}/-`
+    : `https://github.com/${repo}`;
 
-export const GitHubFolderUrl = (
+export const RepoCommitUrl = (
   repo: string,
   commit: string,
-  path: string
+  host?: RepoHost
 ): string =>
-  `https://github.com/${repo}/tree/${commit}/${path}`;
+  `${repoRoot(repo, host)}/tree/${commit}`;
+
+export const RepoFolderUrl = (
+  repo: string,
+  commit: string,
+  path: string,
+  host?: RepoHost
+): string =>
+  `${repoRoot(repo, host)}/tree/${commit}/${path}`;
 
 export const tryCopyToClipboard = async (text: string): Promise<boolean> => {
   try {

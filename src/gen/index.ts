@@ -2,7 +2,7 @@ import { enableMapSet, setAutoFreeze } from 'immer';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
-import { SpritePoint } from '../types';
+import { RepoHost, SpritePoint } from '../types';
 import { buildSpriteSheet } from './build-spritesheet';
 import { getGitCommitHash } from './commit-hash';
 import { filterRelevantPrototypes } from './filter-relevant';
@@ -26,6 +26,8 @@ interface ForkInfo {
   readonly hidden?: boolean;
   readonly path: string;
   readonly repo: string;
+  /** Omit for GitHub. */
+  readonly repoHost?: RepoHost;
   readonly default?: boolean;
   readonly specialDiets?: SpecialDiet[];
   readonly specialReagents?: SpecialReagent[];
@@ -172,6 +174,7 @@ const buildFork = async (id: string, fork: ForkInfo): Promise<ProcessedGameData>
     sortingIdRewrites,
     commitHash,
     repo: fork.repo,
+    repoHost: fork.repoHost,
   };
 };
 

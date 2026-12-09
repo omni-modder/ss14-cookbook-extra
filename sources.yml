@@ -1,11 +1,14 @@
 # Wayfarer 14 is a fork of Frontier Station, itself a fork of Space Station 14.
 # Configured Frontier-style: deep frying, microwave recipe types and Flavorol
 # are all present in this fork's game data.
+# The project moved off GitHub to GitLab in October 2026; the GitHub repo is
+# gone, so repoHost switches the commit and sprite-path links to gitlab.com.
 wayfarer:
   name: "Wayfarer"
   description: "Ship-focused fork of Frontier Station."
   path: "../cookbook-sources/wayfarer"
-  repo: "project-wayfarer/wayfarer-14"
+  repo: "projectwayfarer/wayfarer14"
+  repoHost: gitlab
   default: true
   methodEntities:
     microwave: KitchenMicrowave

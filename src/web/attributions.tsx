@@ -12,7 +12,7 @@ import { createPortal } from 'react-dom';
 import { useBlocker } from 'react-router';
 import { MetaData, SpriteAttribution } from '../types';
 import { FocusTrap } from './focus';
-import { GitHubFolderUrl } from './helpers';
+import { RepoFolderUrl } from './helpers';
 import { CloseIcon } from './icons';
 import { Overlay } from './overlay';
 import { getPopupRoot } from './popup';
@@ -98,10 +98,11 @@ interface AttributionItemProps {
 }
 
 const AttributionItem = ({ attr, meta }: AttributionItemProps) => {
-  const pathUrl = GitHubFolderUrl(
+  const pathUrl = RepoFolderUrl(
     meta.repo,
     meta.commit,
-    `${TexturesSubPath}/${attr.path}`
+    `${TexturesSubPath}/${attr.path}`,
+    meta.host
   );
 
   return (

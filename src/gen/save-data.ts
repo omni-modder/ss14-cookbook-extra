@@ -9,6 +9,7 @@ import {
   GameData,
   Reagent,
   Recipe,
+  RepoHost,
 } from '../types';
 import { SpriteSheetData } from './build-spritesheet';
 import {
@@ -38,6 +39,7 @@ export interface ProcessedGameData {
   readonly microwaveRecipeTypes?: MicrowaveRecipeTypes;
   readonly sortingIdRewrites: Record<string, string>;
   readonly repo: string;
+  readonly repoHost?: RepoHost;
   readonly commitHash: string;
 }
 
@@ -144,6 +146,7 @@ export const saveData = async (
       meta: {
         commit: d.commitHash,
         repo: d.repo,
+        host: d.repoHost,
         date: now,
       },
     });

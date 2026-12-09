@@ -283,8 +283,12 @@ export interface SpriteAttribution {
   readonly sprites: readonly SpritePoint[];
 }
 
+export type RepoHost = 'github' | 'gitlab';
+
 export interface MetaData {
   readonly commit: string;
   readonly repo: string;
+  /** Absent means GitHub. */
+  readonly host?: RepoHost;
   readonly date: number;
 }

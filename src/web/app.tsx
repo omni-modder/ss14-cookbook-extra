@@ -7,7 +7,7 @@ import { GameDataProvider } from './context';
 import { FavoritesProvider } from './favorites';
 import { FetchError } from './fetch-error';
 import { ForkProvider } from './fork-context';
-import { GitHubCommitUrl } from './helpers';
+import { RepoCommitUrl } from './helpers';
 import { NoticesProvider } from './notices';
 import { PrivacyPolicyLink } from './privacy';
 import { RecipeExplorerProvider } from './recipe-explorer';
@@ -87,7 +87,7 @@ export const App = ({ forks }: Props): ReactElement => {
   }
 
   const meta = forkData.meta;
-  const commitLink = GitHubCommitUrl(meta.repo, meta.commit);
+  const commitLink = RepoCommitUrl(meta.repo, meta.commit, meta.host);
 
   return (
     <UrlProvider>
